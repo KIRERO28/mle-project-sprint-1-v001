@@ -1,0 +1,33 @@
+stages:
+  split:
+    cmd: python scripts/split.py
+    deps:
+      - scripts/split.py
+      - data/flats_buildings_clean.csv
+    params:
+      - split
+    outs:
+      - data/train.csv:
+          cache: false
+      - data/test.csv:
+          cache: false
+  train:
+    cmd: python scripts/train.py
+    deps:
+      - scripts/train.py
+      - data/train.csv
+    params:
+      - model
+    outs:
+      - models/model.joblib
+  evaluate:
+    cmd: python scripts/evaluate.py
+    deps:
+      - scripts/evaluate.py
+      - scripts/train.py
+      - data/train.csv
+      - data/test.csv
+      - models/model.joblib
+    metrics:
+      - cv_results/metrics.json:
+          cache: false

@@ -1,0 +1,9 @@
+split:
+  test_size: 0.2
+  random_state: 42
+model:
+  random_state: 42
+  max_iter: 220
+  max_leaf_nodes: 31
+  learning_rate: 0.09
+  min_samples_leaf: 30

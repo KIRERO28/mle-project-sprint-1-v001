@@ -1,0 +1,18 @@
+{
+  "model": {
+    "mae_rub": 3971055.87,
+    "rmse_rub": 14990541.98,
+    "r2": 0.801466
+  },
+  "median_baseline": {
+    "mae_rub": 10130145.31,
+    "rmse_rub": 34377845.77,
+    "r2": -0.044136
+  },
+  "split": {
+    "train_rows": 112592,
+    "test_rows": 28603,
+    "train_buildings": 19669,
+    "test_buildings": 4918
+  }
+}

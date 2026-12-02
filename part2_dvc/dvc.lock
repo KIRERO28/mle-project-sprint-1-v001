@@ -1,0 +1,79 @@
+schema: '2.0'
+stages:
+  split:
+    cmd: python scripts/split.py
+    deps:
+    - path: data/flats_buildings_clean.csv
+      hash: md5
+      md5: 97072afc0c86d5452c962a5ec32ae406
+      size: 17409763
+    - path: scripts/split.py
+      hash: md5
+      md5: 87779601a767c27c6687b17235c5eb94
+      size: 1267
+    params:
+      params.yaml:
+        split:
+          test_size: 0.2
+          random_state: 42
+    outs:
+    - path: data/test.csv
+      hash: md5
+      md5: b23eb77853036df46cf915f75903e9e9
+      size: 3944134
+    - path: data/train.csv
+      hash: md5
+      md5: 05255c87b9ad4f175050c6f2a026c2b3
+      size: 15489460
+  train:
+    cmd: python scripts/train.py
+    deps:
+    - path: data/train.csv
+      hash: md5
+      md5: 05255c87b9ad4f175050c6f2a026c2b3
+      size: 15489460
+    - path: scripts/train.py
+      hash: md5
+      md5: be5d1cb9a74a18ecd00412fa6a4196df
+      size: 1182
+    params:
+      params.yaml:
+        model:
+          random_state: 42
+          max_iter: 220
+          max_leaf_nodes: 31
+          learning_rate: 0.09
+          min_samples_leaf: 30
+    outs:
+    - path: models/model.joblib
+      hash: md5
+      md5: aa4454a4c62566aa20dca8e7f1846aee
+      size: 347500
+  evaluate:
+    cmd: python scripts/evaluate.py
+    deps:
+    - path: data/test.csv
+      hash: md5
+      md5: b23eb77853036df46cf915f75903e9e9
+      size: 3944134
+    - path: data/train.csv
+      hash: md5
+      md5: 05255c87b9ad4f175050c6f2a026c2b3
+      size: 15489460
+    - path: models/model.joblib
+      hash: md5
+      md5: aa4454a4c62566aa20dca8e7f1846aee
+      size: 347500
+    - path: scripts/evaluate.py
+      hash: md5
+      md5: fc763a2a6224397e7121238b0533e1ec
+      size: 1397
+    - path: scripts/train.py
+      hash: md5
+      md5: be5d1cb9a74a18ecd00412fa6a4196df
+      size: 1182
+    outs:
+    - path: cv_results/metrics.json
+      hash: md5
+      md5: 35c71f1eed293641ac043e681d9fdab9
+      size: 326
