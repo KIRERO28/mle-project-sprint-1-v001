@@ -1,0 +1,6 @@
+[core]
+    remote = practicum_s3
+['remote "practicum_s3"']
+    url = s3://mle-20261201-a1e726495b4d/sprint-1/model-cache
+    endpointurl = https://storage.yandexcloud.net
+    region = ru-central1
