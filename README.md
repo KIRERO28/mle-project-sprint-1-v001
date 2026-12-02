@@ -5,3 +5,13 @@
 Полное описание проекта хранится в уроке «Проект. Разработка пайплайнов подготовки данных и обучения модели» на учебной платформе.
 
 Здесь укажите имя вашего бакета:
+
+## Этап 1. Объединение данных в Airflow
+
+- Код DAG находится в [part1_airflow/dags/collect_flats_buildings.py](part1_airflow/dags/collect_flats_buildings.py).
+- Идентификатор DAG `collect_flats_buildings`. Функция DAG `collect_flats_buildings()`.
+- Задачи выполняются последовательно в порядке `create_table → extract → transform → load`.
+- Настройте в Airflow подключение PostgreSQL `personal_postgres` к персональной базе из кабинета Практикума. Параметры подключения храните в настройках Airflow.
+- По умолчанию исходные таблицы `flats` и `buildings` и итоговая таблица `flats_buildings` находятся в схеме `public`. При необходимости задайте переменные Airflow `mle_source_schema` и `mle_output_schema`.
+- В результирующую таблицу попадают все квартиры. Характеристики дома присоединяются по `flats.building_id = buildings.id`. Повторный запуск обновляет таблицу целиком.
+- Запустите DAG вручную в Airflow. После успешного запуска проверьте число строк в `flats_buildings` и `flats`.
